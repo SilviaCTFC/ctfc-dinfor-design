@@ -1,0 +1,23 @@
+x-network-config: &network-config
+  - dinfor_network
+
+x-node-modules: &node-modules
+  /app/node_modules
+
+name: ${USER-silvia}
+
+networks:
+  dinfor_network:
+    driver: bridge
+
+services:
+  dinfor-landing:
+    build: ./dinfor-landing
+    ports:
+      - "${USER_PORT-3000}:3000"
+    volumes:
+      - ./dinfor-landing:/app
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    networks: *network-config
+  
